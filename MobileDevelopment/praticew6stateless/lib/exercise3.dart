@@ -29,7 +29,6 @@ enum Product {
 
 class Exercise3 extends StatelessWidget {
   const Exercise3({super.key});
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -51,9 +50,7 @@ class Exercise3 extends StatelessWidget {
 
 class ProductCard extends StatelessWidget {
   final Product product; // named, required
-
   const ProductCard({super.key, required this.product});
-
   @override
   Widget build(BuildContext context) {
     return SizedBox(

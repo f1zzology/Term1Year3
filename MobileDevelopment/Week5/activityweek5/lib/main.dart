@@ -1,7 +1,13 @@
 import 'package:flutter/material.dart';
 
+import 'dart:math';
+
+const String diceImage1 = 'assets/dices/dice-1.png';
 const String diceImage2 = 'assets/dices/dice-2.png';
+const String diceImage3 = 'assets/dices/dice-3.png';
 const String diceImage4 = 'assets/dices/dice-4.png';
+const String diceImage5 = 'assets/dices/dice-5.png';
+const String diceImage6 = 'assets/dices/dice-6.png';
 
 String activeDiceImage = diceImage2;
 
@@ -15,7 +21,8 @@ class DiceRoller extends StatefulWidget {
 class _DiceRollerState extends State<DiceRoller> {
   void rollDice() {
     setState(() {
-       activeDiceImage = diceImage4;
+      final randomNumber = Random().nextInt(6) + 1;
+      activeDiceImage = "assets/dices/dice-$randomNumber.png";
     });
     //  Display the dice 4 !
   }

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:praticew6stateless/exercise1.dart';
 import 'package:praticew6stateless/exercise2.dart';
+import 'package:praticew6stateless/exercise2v.dart';
 import 'package:praticew6stateless/exercise3.dart';
 
 
@@ -17,7 +18,7 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return const MaterialApp(
-      home: Exercise3(),
+      home: Exercise2(),
     );
   }
 }

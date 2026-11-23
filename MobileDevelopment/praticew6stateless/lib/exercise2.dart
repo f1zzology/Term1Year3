@@ -36,7 +36,6 @@ class Exercise2 extends StatelessWidget {
     );
   }
 }
-
 class CustomButton extends StatelessWidget {
   final String label;
   final IconData icon;
@@ -73,9 +72,7 @@ class CustomButton extends StatelessWidget {
       child: ElevatedButton(
         style: ElevatedButton.styleFrom(
           backgroundColor: _color,
-          foregroundColor: Colors.white,
-          disabledBackgroundColor: Colors.grey.shade300,
-          shape: const StadiumBorder(),
+          
         ),
         onPressed: type == ButtonType.disabled ? null : () {},
         child: Row(
