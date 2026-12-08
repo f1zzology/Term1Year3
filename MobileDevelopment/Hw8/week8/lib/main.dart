@@ -17,7 +17,7 @@ class Main extends StatelessWidget {
     return  MaterialApp(
       debugShowCheckedModeBanner: false,
       // home: ProfileApp(profile: ronanProfile,),
-      home: Ex4(),
+      home: TemperatureApp(),
     );
   }
 }
