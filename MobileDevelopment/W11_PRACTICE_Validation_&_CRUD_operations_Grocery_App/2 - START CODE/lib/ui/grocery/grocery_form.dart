@@ -1,5 +1,7 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:grocery_project/models/grocery.dart';
 
 class GroceryForm extends StatefulWidget {
   const GroceryForm({super.key});
@@ -29,6 +31,7 @@ class _GroceryFormState extends State<GroceryForm> {
   Color get quantityMessageColor => isQuantityValid ? Colors.green : Colors.red;
 
   // TODO Task 2.2 : add the selected category state
+  GroceryCategory itemCategory = GroceryCategory.fruit;
 
   // TODO Task 2.3 : add a getter isFormValid
 
@@ -55,6 +58,13 @@ class _GroceryFormState extends State<GroceryForm> {
     });
   }
 
+  void onCategoryChanged(GroceryCategory? newCategory) {
+    if (newCategory == null) return;
+    setState(() {
+      itemCategory = newCategory;
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
     return Padding(
@@ -77,10 +87,30 @@ class _GroceryFormState extends State<GroceryForm> {
             keyboardType: TextInputType.number,
             inputFormatters: [FilteringTextInputFormatter.digitsOnly],
           ),
-                if (ShowQuatityMessage)
-            Text(quantityMessageText, style: TextStyle(color: quantityMessageColor)),
+          if (ShowQuatityMessage)
+            Text(
+              quantityMessageText,
+              style: TextStyle(color: quantityMessageColor),
+            ),
 
           // TODO Task 2.2 : add the category DropdownButton
+          DropdownButton<GroceryCategory>(
+            value: itemCategory,
+            items: [
+              for (GroceryCategory category in GroceryCategory.values)
+                DropdownMenuItem<GroceryCategory>(
+                  value: category,
+                  child: Row(
+                    children: [
+                      Container(width: 15, height: 15, color: category.color),
+                      const SizedBox(width: 10),
+                      Text(category.label),
+                    ],
+                  ),
+                ),
+            ],
+            onChanged: onCategoryChanged,
+          ),
           Spacer(),
           Row(
             mainAxisAlignment: MainAxisAlignment.end,
