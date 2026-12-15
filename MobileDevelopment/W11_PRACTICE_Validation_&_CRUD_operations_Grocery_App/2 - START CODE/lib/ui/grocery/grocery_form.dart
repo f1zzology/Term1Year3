@@ -34,7 +34,7 @@ class _GroceryFormState extends State<GroceryForm> {
   GroceryCategory itemCategory = GroceryCategory.fruit;
 
   // TODO Task 2.3 : add a getter isFormValid
-
+  bool get isFormValid => isValueValid && isQuantityValid;
   void onCreate() {
     // TODO Task 2.4 :
     //  1 - Create a grocery with the name, quantity and category
@@ -118,7 +118,7 @@ class _GroceryFormState extends State<GroceryForm> {
               ElevatedButton(onPressed: onCancel, child: Text("Cancel")),
               SizedBox(width: 10),
               // TODO Task 2.3 : disable this button when the form is invalid
-              ElevatedButton(onPressed: onCreate, child: Text("Create")),
+              ElevatedButton(onPressed: isFormValid ? onCreate : null, child: Text('create'),),
             ],
           ),
         ],
