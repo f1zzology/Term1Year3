@@ -25,7 +25,7 @@ class _GroceryScreenState extends State<GroceryScreen> {
     );
     // TODO Part 3 : get the created grocery,
     //   add it using the grocery service and refresh the screen
-      if (grocery != null) {
+    if (grocery != null) {
       setState(() {
         widget.groceryService.addGrocery(grocery);
       });
@@ -34,6 +34,11 @@ class _GroceryScreenState extends State<GroceryScreen> {
 
   // TODO Part 4 : create onRemoveGrocery(Grocery grocery)
   //   remove the grocery using the grocery service and refresh the screen
+  void onRemoveGrocery(Grocery grocery) {
+    setState(() {
+      widget.groceryService.removeGrocery(grocery.id);
+    });
+  }
 
   Widget get content {
     Widget content = const Center(child: Text('No items added yet.'));
@@ -46,7 +51,10 @@ class _GroceryScreenState extends State<GroceryScreen> {
           Grocery grocery = widget.groceryService.groceries[index];
 
           // TODO Part 4 : wrap the tile in a Dismissible to remove it on swipe
-          return GroceryTile(grocery: grocery);
+          return Dismissible(key: Key(grocery.id), onDismissed: (direction){
+            onRemoveGrocery(grocery);
+          }
+          , child: GroceryTile(grocery: grocery),);
         },
       );
     }
